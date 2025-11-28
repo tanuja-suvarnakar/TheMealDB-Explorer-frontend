@@ -1,0 +1,51 @@
+<header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-100 transition-all">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+    
+    <!-- BRAND / LOGO -->
+    <div 
+      routerLink="/" 
+      class="flex items-center gap-2 cursor-pointer group select-none"
+    >
+      <div class="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white shadow-md group-hover:rotate-12 transition-transform duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-lg md:text-xl font-bold text-slate-800 leading-none tracking-tight">
+          TheMealDB
+        </span>
+        <span class="text-[10px] md:text-xs font-semibold text-orange-600 uppercase tracking-widest">
+          Explorer
+        </span>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex flex-col items-end">
+      <button
+        class="relative overflow-hidden inline-flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 rounded-full text-sm font-bold text-white shadow-[0_4px_14px_0_rgba(249,115,22,0.39)] transition-all duration-200 transform hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(249,115,22,0.23)] disabled:opacity-70 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0"
+        [ngClass]="isLoadingRandom ? 'bg-slate-400' : 'bg-gradient-to-r from-orange-500 to-red-500 hover:to-red-600'"
+        (click)="onRandomClick()"
+        [disabled]="isLoadingRandom"
+      >
+        <!-- Spinner Icon -->
+        <svg *ngIf="isLoadingRandom" class="animate-spin -ml-1 mr-1 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+
+        <!-- Dice Icon (Normal State) -->
+        <svg *ngIf="!isLoadingRandom" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+        
+        <span>{{ isLoadingRandom ? 'Cooking...' : "I'm Feeling Hungry" }}</span>
+      </button>
+
+      <!-- Error Message Text -->
+      <div *ngIf="errorMessage" class="absolute top-16 right-4 bg-red-100 text-red-600 text-xs px-2 py-1 rounded border border-red-200 animate-bounce">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+  </div>
+</header>
