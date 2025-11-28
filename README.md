@@ -1,27 +1,155 @@
-# TheMealDBExplorerFrontend
+# TheMealDB Explorer – Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+Angular application that provides a user interface for exploring meals from [TheMealDB](https://www.themealdb.com/api.php), powered by the custom Spring Boot backend.
 
-## Development server
+## Tech Stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 16+
+- TypeScript
+- Tailwind CSS
+- RxJS
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Recipe Search**  
+  Search meals by name (e.g., "Chicken"). Results are paginated and show category, area, and tags.
 
-## Build
+- **Category Browser**  
+  Browse meals by category. Clicking a category opens a dedicated page listing meals in that category (with pagination).
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Random Meal ("I'm feeling hungry")**  
+  Navbar button fetches a random meal and navigates to its detail page.
 
-## Running unit tests
+- **Meal Details**  
+  - Ingredients with measures
+  - Instructions
+  - Thumbnail image
+  - Tags
+  - Embedded YouTube video (when available)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- **Responsive Design**  
+  Works well on mobile and desktop using Tailwind utility classes.
 
-## Running end-to-end tests
+- **Loading UX**  
+  - Global loading overlay via HTTP interceptor
+  - Skeleton loaders for:
+    - Search results
+    - Categories
+    - Category meals
+    - Meal details
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- **Error Handling**  
+  - Inline error messages (no disruptive alerts)
+  - Graceful fallback when API calls fail
 
-## Further help
+## Requirements
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Node.js 16+
+- npm
+- Angular CLI (recommended)
+
+```bash
+npm install -g @angular/cli
+Setup
+From the frontend/ folder:
+npm install
+
+Tailwind Configuration
+Tailwind is configured via:
+
+tailwind.config.js
+
+module.exports = {
+  content: [
+    "./src/**/*.{html,ts}"
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+postcss.config.js
+
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+src/styles.scss
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-100 text-slate-900;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+Environment
+src/environments/environment.ts:
+
+export const environment = {
+  production: false,
+  apiBaseUrl: 'http://localhost:8080/api'
+};
+Update apiBaseUrl if your backend runs on a different host/port.
+
+Running the App
+From the frontend/ folder:
+npm start
+# or
+ng serve --open
+
+The app will be available at http://localhost:4200.
+
+Project Structure (key parts)
+
+
+src/app/
+  models/
+    meal-summary.model.ts
+    meal-detail.model.ts
+    ingredient.model.ts
+    category.model.ts
+
+  services/
+    meal-api.service.ts
+    loader.service.ts
+
+  interceptors/
+    loading.interceptor.ts
+
+  components/
+    navbar/
+      navbar.component.ts/html/scss
+    home/
+      home.component.ts/html/scss
+    category-meals/
+      category-meals.component.ts/html/scss
+    meal-detail/
+      meal-detail.component.ts/html/scss
+
+  app.component.ts
+  app.module.ts
+  app-routing.module.ts
+How It Talks to Backend
+All API calls go through MealApiService, which uses environment.apiBaseUrl:
+
+GET /meals/search?query=...
+GET /meals/categories
+GET /meals/category/{name}
+GET /meals/random
+GET /meals/{id}
+The backend then calls TheMealDB and returns simplified DTOs.
+
+Notes for Reviewers
+Follows REST principles on backend with a clean DTO layer.
+Uses in-memory caching (Caffeine) to reduce external API calls.
+UI focuses on user experience:
+Loading states (global loader + skeletons)
+Clear error messages
+Responsive layout
+Pagination for large result sets
