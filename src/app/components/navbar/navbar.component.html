@@ -1,0 +1,21 @@
+<header class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow">
+  <div class="text-lg font-semibold cursor-pointer" routerLink="">
+    TheMealDB Explorer
+  </div>
+
+  <div class="flex flex-col items-end gap-1">
+    <button
+      class="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium
+             bg-orange-500 hover:bg-orange-600 disabled:opacity-70 disabled:cursor-not-allowed
+             transition-colors"
+      (click)="onRandomClick()"
+      [disabled]="isLoadingRandom"
+    >
+      {{ isLoadingRandom ? 'Loading...' : "I'm feeling hungry" }}
+    </button>
+
+    <p *ngIf="errorMessage" class="text-xs text-red-300">
+      {{ errorMessage }}
+    </p>
+  </div>
+</header>
