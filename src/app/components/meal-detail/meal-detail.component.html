@@ -1,138 +1,151 @@
-<!-- Skeleton while loading -->
-<section *ngIf="isLoading" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-6 animate-pulse">
-  <div class="h-64 md:h-80 bg-slate-200 rounded-xl mb-6"></div>
-
-  <div class="flex flex-col md:flex-row gap-6 mb-6">
-    <div class="flex-1 space-y-3">
-      <div class="h-7 bg-slate-200 rounded w-2/3"></div>
-      <div class="h-4 bg-slate-200 rounded w-1/3"></div>
-      <div class="h-4 bg-slate-200 rounded w-1/2"></div>
+<!-- SKELETON LOADER -->
+<section *ngIf="isLoading" class="max-w-5xl mx-auto px-4 md:px-6 py-8">
+  <div class="grid md:grid-cols-2 gap-8">
+    <!-- Image Skeleton -->
+    <div class="w-full aspect-square md:aspect-[4/5] bg-slate-200 rounded-3xl animate-pulse"></div>
+    
+    <!-- Text Skeleton -->
+    <div class="space-y-6 py-4">
+      <div class="h-10 bg-slate-200 rounded-full w-3/4 animate-pulse"></div>
+      <div class="flex gap-2">
+        <div class="h-6 bg-slate-200 rounded-full w-20 animate-pulse"></div>
+        <div class="h-6 bg-slate-200 rounded-full w-20 animate-pulse"></div>
+      </div>
+      <div class="space-y-3 pt-6">
+        <div *ngFor="let s of [1,2,3,4,5,6]" class="h-4 bg-slate-200 rounded w-full animate-pulse"></div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="grid gap-6 md:grid-cols-2">
-    <div class="space-y-2">
-      <div class="h-5 bg-slate-200 rounded w-1/3"></div>
-      <div *ngFor="let s of [1,2,3,4,5,6]" class="h-4 bg-slate-200 rounded"></div>
-    </div>
-    <div class="space-y-2">
-      <div class="h-5 bg-slate-200 rounded w-1/4"></div>
-      <div *ngFor="let s of [1,2,3,4,5,6]" class="h-4 bg-slate-200 rounded"></div>
-    </div>
+<!-- ERROR STATE -->
+<section *ngIf="errorMessage && !isLoading" class="max-w-4xl mx-auto px-4 py-8">
+  <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-xl flex items-center gap-4">
+    <span class="text-2xl">😕</span>
+    <p class="text-red-800 font-medium">{{ errorMessage }}</p>
   </div>
-
-  <div class="mt-6 h-48 bg-slate-200 rounded-xl"></div>
 </section>
 
-
-<section *ngIf="errorMessage && !isLoading" class="bg-white rounded-xl shadow-sm border border-red-200 p-4">
-  <p class="text-sm text-red-600">{{ errorMessage }}</p>
-</section>
-
-
+<!-- MEAL DETAILS -->
 <section
   *ngIf="!isLoading && meal && !errorMessage"
-  class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-6 space-y-8"
+  class="max-w-5xl mx-auto px-4 md:px-6 py-8 mb-12"
 >
+  <!-- Navigation -->
+  <button 
+    class="mb-6 flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-orange-600 transition-colors"
+    onclick="history.back()"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+    Back to Menu
+  </button>
 
-  <div class="relative">
-    <img
-      [src]="meal.thumbnailUrl"
-      [alt]="meal.name"
-      loading="lazy"
-      class="w-full max-h-[360px] md:max-h-[420px] object-cover rounded-xl shadow-md"
-    />
-
-    <div class="absolute bottom-3 left-3 flex flex-wrap gap-2">
-      <span
-        *ngIf="meal.category"
-        class="inline-block bg-black/70 text-white text-2xs px-2 py-0.5 rounded-full"
-      >
-        {{ meal.category }}
-      </span>
-      <span
-        *ngIf="meal.area"
-        class="inline-block bg-black/70 text-white text-2xs px-2 py-0.5 rounded-full"
-      >
-        {{ meal.area }}
-      </span>
-    </div>
-  </div>
-
-  <!-- TITLE + META -->
-  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-    <div>
-      <h1 class="text-2xl md:text-3xl font-semibold text-slate-900 mb-1">
-        {{ meal.name }}
-      </h1>
-      <p class="text-xs text-slate-500">
-        Category:
-        <span class="font-medium" *ngIf="meal.category; else noCat">{{ meal.category }}</span>
-        <ng-template #noCat>Unknown</ng-template>
-        <span *ngIf="meal.area"> · Area: <span class="font-medium">{{ meal.area }}</span></span>
-      </p>
-
-      <div class="mt-2 flex flex-wrap gap-2" *ngIf="meal.tags?.length">
+  <!-- HEADER GRID -->
+  <div class="grid md:grid-cols-5 gap-8 items-start mb-12">
+    
+    <!-- Image Column (2/5 width) -->
+    <div class="md:col-span-2">
+      <div class="relative group">
+        <img
+          [src]="meal.thumbnailUrl"
+          [alt]="meal.name"
+          class="w-full aspect-square object-cover rounded-3xl shadow-2xl"
+        />
+        <!-- Floating Area Badge -->
+        <div class="absolute top-4 left-4" *ngIf="meal.area">
+          <span class="bg-white/90 backdrop-blur text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+            🌍 {{ meal.area }}
+          </span>
+        </div>
+      </div>
+      
+      <!-- Tags (Mobile/Desktop) -->
+      <div class="mt-4 flex flex-wrap gap-2" *ngIf="meal.tags?.length">
         <span
           *ngFor="let tag of meal.tags"
-          class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-full"
+          class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-medium border border-orange-200"
         >
-          {{ tag }}
+          #{{ tag }}
         </span>
       </div>
     </div>
 
-    <div class="text-xs text-slate-500 md:text-right">
-      Meal ID:
-      <span class="font-mono">{{ meal.id }}</span>
-    </div>
-  </div>
+    <!-- Title & Info Column (3/5 width) -->
+    <div class="md:col-span-3 flex flex-col h-full">
+      <div class="mb-6">
+        <span *ngIf="meal.category" class="text-orange-600 font-bold tracking-wide text-sm uppercase mb-2 block">
+          {{ meal.category }}
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 leading-tight mb-4">
+          {{ meal.name }}
+        </h1>
+      </div>
 
-  <!-- INGREDIENTS + INSTRUCTIONS SECTION -->
-  <div class="grid gap-8 md:grid-cols-2 items-start">
-    <!-- Ingredients card -->
-    <div>
-      <h2 class="text-lg font-semibold mb-3 text-slate-900">Ingredients</h2>
-      <p class="text-xs text-slate-500 mb-2">
-        {{ meal.ingredients.length }} ingredients
-      </p>
-      <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
-        <ul class="divide-y divide-slate-200">
+      <!-- Ingredients Card -->
+      <div class="bg-orange-50/50 rounded-3xl p-6 border border-orange-100">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-slate-800">Ingredients</h2>
+          <span class="text-xs font-medium bg-white text-slate-500 px-2 py-1 rounded-lg border border-orange-100">
+            {{ meal.ingredients.length }} Items
+          </span>
+        </div>
+        
+        <ul class="grid sm:grid-cols-2 gap-x-4 gap-y-2">
           <li
             *ngFor="let ing of meal.ingredients"
-            class="px-3 py-2 flex justify-between text-sm bg-white hover:bg-slate-50 transition-colors"
+            class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-white transition-colors group"
           >
-            <span class="font-medium text-slate-800">{{ ing.name }}</span>
-            <span class="text-slate-600 ml-3 text-right whitespace-nowrap">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-400 group-hover:bg-orange-600"></span>
+              <span class="font-medium text-slate-700">{{ ing.name }}</span>
+            </div>
+            <span class="text-slate-500 text-xs font-mono bg-white px-1.5 py-0.5 rounded border border-slate-100 group-hover:border-orange-200">
               {{ ing.measure }}
             </span>
           </li>
         </ul>
       </div>
     </div>
+  </div>
 
-    <!-- Instructions card -->
-    <div>
-      <h2 class="text-lg font-semibold mb-3 text-slate-900">Instructions</h2>
-      <div
-        class="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-slate-800
-               max-h-[340px] overflow-auto"
-      >
+  <!-- INSTRUCTIONS & VIDEO -->
+  <div class="grid md:grid-cols-3 gap-8">
+    
+    <!-- Instructions (2/3 width) -->
+    <div class="md:col-span-2">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">📝</span>
+        Instructions
+      </h2>
+      
+      <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed whitespace-pre-line p-1">
         {{ meal.instructions }}
       </div>
     </div>
-  </div>
 
-  <!-- VIDEO SECTION -->
-  <div *ngIf="videoUrl" class="space-y-3">
-    <h2 class="text-lg font-semibold text-slate-900">Video</h2>
-    <div class="aspect-video rounded-xl overflow-hidden shadow-md bg-black">
-      <iframe
-        class="w-full h-full"
-        [src]="videoUrl"
-        frameborder="0"
-        allowfullscreen
-      ></iframe>
+    <!-- Video (1/3 width) - Sticky on Desktop -->
+    <div class="md:col-span-1" *ngIf="videoUrl">
+      <div class="sticky top-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="text-red-600">▶</span> Video Tutorial
+        </h2>
+        <div class="rounded-2xl overflow-hidden shadow-lg ring-4 ring-slate-100">
+          <div class="aspect-video bg-black">
+            <iframe
+              class="w-full h-full"
+              [src]="videoUrl"
+              title="Recipe Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-center text-slate-400">
+          Watch how to make {{ meal.name }}
+        </p>
+      </div>
     </div>
+
   </div>
 </section>
